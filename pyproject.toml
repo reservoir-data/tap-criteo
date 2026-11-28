@@ -25,7 +25,7 @@ classifiers = [
 ]
 dynamic = [ "version" ]
 dependencies = [
-  "singer-sdk==0.55.0b7",
+  "singer-sdk==0.55.0b8",
 ]
 [[project.maintainers]]
 name = "Edgar Ramírez-Mondragón"
