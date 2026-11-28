@@ -21,11 +21,11 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: 3.16",
 ]
 dynamic = [ "version" ]
 dependencies = [
   "singer-sdk==0.55.0b7",
-  "typing-extensions>=4.15; python_full_version<'3.12'",
 ]
 [[project.maintainers]]
 name = "Edgar Ramírez-Mondragón"
@@ -87,6 +87,7 @@ unfixable = [
 pydocstyle.convention = "google"
 
 [tool.pyproject-fmt]
+max_supported_python = "3.16"
 table_format = "long"
 
 [tool.pytest]

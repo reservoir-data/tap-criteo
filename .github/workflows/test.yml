@@ -17,9 +17,9 @@ permissions:
 env:
   FORCE_COLOR: "1"
   # renovate: datasource=pypi depName=uv
-  UV_VERSION: 0.13.6
+  UV_VERSION: ~=0.13.10
   # renovate: datasource=pypi depName=nox
-  NOX_VERSION: 2026.10.20
+  NOX_VERSION: ~=2026.10.20
 
 jobs:
   build-package:
@@ -28,11 +28,11 @@ jobs:
     outputs:
       supported-python-versions: ${{ steps.baipp.outputs.supported_python_classifiers_json_array }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: hynek/build-and-inspect-python-package@67230f7b8410ae0052b39c1efc89d89fff43ff10 # v3.0.2
+      - uses: hynek/build-and-inspect-python-package@v3.0.2
         id: baipp
 
   tests:
@@ -49,19 +49,19 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
         persist-credentials: false
 
-    - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+    - uses: astral-sh/setup-uv@v10.4.0
       with:
         python-version: ${{ matrix.python-version }}
         version: ${{ env.UV_VERSION }}
 
     - name: Install Nox
       run: |
-        uv tool install --with nox=="${NOX_VERSION}" nox
+        uv tool install --with "nox${NOX_VERSION}" nox
         nox --version
 
     - name: Run Nox
