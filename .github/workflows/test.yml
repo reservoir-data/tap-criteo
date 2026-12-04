@@ -19,13 +19,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    with:
-      runtime-paths: |
-        tap_criteo/**
-        tests/**
-        pyproject.toml
-        uv.lock
-        .github/workflows/**
     secrets:
       test-env: |
         TAP_CRITEO_CLIENT_ID=${{ secrets.TAP_CRITEO_CLIENT_ID }}

@@ -111,14 +111,14 @@ env_list = [
 [tool.tox.env.dependencies]
 description = "check for unused, missing and transitive dependencies"
 dependency_groups = [ "dev" ]
-commands = [ [ "deptry", "." ] ]
+commands = [ [ "deptry", "src" ] ]
 labels = [ "check" ]
 [tool.tox.env.test]
 description = "run tests on Python {py_dot_ver}"
 [tool.tox.env.typing]
 description = "type checks"
 dependency_groups = [ "typing" ]
-commands = [ [ "mypy", "tap_criteo", "tests" ] ]
+commands = [ [ "mypy", "src", "tests" ] ]
 labels = [ "check" ]
 [tool.tox.env_run_base]
 runner = "uv-venv-lock-runner"
