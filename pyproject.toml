@@ -42,6 +42,7 @@ tap-criteo = "tap_criteo.tap:TapCriteo.cli"
 
 [dependency-groups]
 dev = [
+  "deptry>=0.25",
   { include-group = "testing" },
   { include-group = "typing" },
 ]
@@ -75,7 +76,6 @@ ignore = [
   "CPY",
   "FIX002", # line-contains-todo
 ]
-per-file-ignores."noxfile.py" = [ "ANN", "INP001" ]
 per-file-ignores."tests/*" = [
   "ANN201",
   "INP001",
@@ -100,3 +100,28 @@ log_level = "INFO"
 minversion = "9"
 strict = true
 testpaths = [ "tests" ]
+
+[tool.tox]
+requires = [ "tox>=4.55", "tox-uv>=1.35" ]
+env_list = [
+  "dependencies",
+  "test",
+  "typing",
+]
+[tool.tox.env.dependencies]
+description = "check for unused, missing and transitive dependencies"
+dependency_groups = [ "dev" ]
+commands = [ [ "deptry", "." ] ]
+labels = [ "check" ]
+[tool.tox.env.test]
+description = "run tests on Python {py_dot_ver}"
+[tool.tox.env.typing]
+description = "type checks"
+dependency_groups = [ "typing" ]
+commands = [ [ "mypy", "tap_criteo", "tests" ] ]
+labels = [ "check" ]
+[tool.tox.env_run_base]
+runner = "uv-venv-lock-runner"
+dependency_groups = [ "ci" ]
+pass_env = [ "TAP_CRITEO_*" ]
+commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
