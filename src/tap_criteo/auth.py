@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from singer_sdk.authenticators import OAuthAuthenticator
 
 
@@ -9,7 +11,7 @@ class CriteoAuthenticator(OAuthAuthenticator):
     """Authenticator class for Criteo."""
 
     @property
-    def oauth_request_body(self) -> dict:
+    def oauth_request_body(self) -> dict[str, Any]:
         """Define the OAuth request body for the Criteo API.
 
         Returns:

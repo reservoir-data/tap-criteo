@@ -70,7 +70,7 @@ class StatsReportStream(CriteoStream):
     def __init__(
         self,
         tap: Tap,
-        report: dict,
+        report: dict[str, Any],
     ) -> None:
         """Initialize a stats report stream.
 
@@ -99,7 +99,7 @@ class StatsReportStream(CriteoStream):
         self,
         context: Context | None,
         next_page_token: Any,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Prepare request payload.
 
         Args:
@@ -125,9 +125,9 @@ class StatsReportStream(CriteoStream):
     @override
     def post_process(
         self,
-        row: dict,
+        row: dict[str, Any],
         context: Context | None = None,
-    ) -> dict | None:
+    ) -> dict[str, Any] | None:
         """Process the record before emitting it.
 
         Args:

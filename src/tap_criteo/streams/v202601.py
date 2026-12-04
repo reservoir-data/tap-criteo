@@ -33,7 +33,7 @@ class AudiencesStream(CriteoSearchStream):
         self,
         context: Context | None,
         next_page_token: Any | None,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Prepare request payload for audiences search."""
         advertiser_ids = self.config.get("advertiser_ids", [])
 
@@ -57,16 +57,16 @@ class AdvertisersStream(CriteoStream):
         self,
         record: Record,
         context: Context | None,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Return a context dictionary for child streams."""
         return {"advertiserId": record["id"]}
 
     @override
     def post_process(
         self,
-        row: dict,
+        row: dict[str, Any],
         context: Context | None = None,
-    ) -> dict | None:
+    ) -> dict[str, Any] | None:
         """Scope to provided advertisers."""
         if "attributes" in row and isinstance(row["attributes"], dict):
             attributes = row.pop("attributes")
@@ -107,7 +107,7 @@ class StatsReportStream(CriteoStream):
     def __init__(
         self,
         tap: Tap,
-        report: dict,
+        report: dict[str, Any],
     ) -> None:
         """Initialize a stats report stream.
 
@@ -136,7 +136,7 @@ class StatsReportStream(CriteoStream):
         self,
         context: Context | None,
         next_page_token: Any,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Prepare request payload.
 
         Args:
@@ -169,9 +169,9 @@ class StatsReportStream(CriteoStream):
     @override
     def post_process(
         self,
-        row: dict,
+        row: dict[str, Any],
         context: Context | None = None,
-    ) -> dict | None:
+    ) -> dict[str, Any] | None:
         """Process the record before emitting it.
 
         Args:
@@ -210,7 +210,7 @@ class AdsStream(CriteoStream):
         next_page_token: int | None,
     ) -> dict[str, Any]:
         """Return a dictionary of values to be used in URL parameterization."""
-        params: dict = {}
+        params: dict[str, Any] = {}
 
         params["limit"] = PAGE_SIZE
         params["offset"] = next_page_token or 0
@@ -240,7 +240,7 @@ class CreativesStream(CriteoStream):
         next_page_token: int | None,
     ) -> dict[str, Any]:
         """Return a dictionary of values to be used in URL parameterization."""
-        params: dict = {}
+        params: dict[str, Any] = {}
 
         params["limit"] = PAGE_SIZE
         params["offset"] = next_page_token or 0

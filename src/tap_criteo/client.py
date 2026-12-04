@@ -57,7 +57,7 @@ class CriteoSearchStream(CriteoStream):
         self,
         context: Context | None,
         next_page_token: Any,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Prepare request payload.
 
         Args:
